@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<article class="post">
+  <header class="post-header container narrow">
+    <p class="meta">
+      <%= formatDate(post.date) %><% if (post.author) { %> · <%= post.author %><% } %>
+      <% if (post.draft) { %> · <span class="draft">Draft (hidden in production)</span><% } %>
+    </p>
+    <h1><%= post.title %></h1>
+    <% if (post.tags.length) { %>
+      <p class="tags"><% post.tags.forEach(t => { %><a href="/articles?tag=<%= encodeURIComponent(t) %>">#<%= t %></a> <% }) %></p>
+    <% } %>
+  </header>
+  <% if (post.cover) { %>
+    <div class="container post-cover"><img src="<%= post.cover %>" alt="<%= post.title %>"></div>
+  <% } %>
+  <div class="container narrow prose">
+    <%- post.html %>
+  </div>
+  <div class="container narrow"><p><a href="/articles">← Back to articles</a></p></div>
+</article>
+
+<%- include('partials/footer') %>

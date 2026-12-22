@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">The gentle way</p>
+    <h1>Judo is not about strength.<br>It is about balance.</h1>
+    <p class="lead">Articles, techniques, training notes and photos from the mat.</p>
+    <a class="btn" href="/articles">Read the articles</a>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Latest articles</h2>
+    <a href="/articles">All articles →</a>
+  </div>
+  <% if (posts.length) { %>
+    <div class="grid">
+      <% posts.forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty">No articles yet. Add a Markdown file to <code>content/posts/</code>.</p>
+  <% } %>
+</section>
+
+<% if (gallery.length) { %>
+<section class="container section">
+  <div class="section-head">
+    <h2>From the gallery</h2>
+    <a href="/gallery">View gallery →</a>
+  </div>
+  <div class="gallery">
+    <% gallery.forEach(img => { %>
+      <a href="<%= img.src %>" target="_blank"><img src="<%= img.src %>" alt="<%= img.alt %>" loading="lazy"></a>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

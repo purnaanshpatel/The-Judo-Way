@@ -1,0 +1,14 @@
+<article class="card">
+  <a href="/articles/<%= post.slug %>" class="card-img">
+    <% if (post.cover) { %>
+      <img src="<%= post.cover %>" alt="<%= post.title %>" loading="lazy">
+    <% } else { %>
+      <div class="card-img-placeholder">柔</div>
+    <% } %>
+  </a>
+  <div class="card-body">
+    <p class="meta"><%= formatDate(post.date) %><% if (post.draft) { %> · <span class="draft">Draft</span><% } %></p>
+    <h3><a href="/articles/<%= post.slug %>"><%= post.title %></a></h3>
+    <% if (post.excerpt) { %><p><%= post.excerpt %></p><% } %>
+  </div>
+</article>

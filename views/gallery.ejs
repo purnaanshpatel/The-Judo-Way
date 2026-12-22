@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<section class="container section">
+  <h1>Gallery</h1>
+  <% if (images.length) { %>
+    <div class="gallery">
+      <% images.forEach(img => { %>
+        <figure>
+          <a href="<%= img.src %>" target="_blank"><img src="<%= img.src %>" alt="<%= img.alt %>" loading="lazy"></a>
+          <figcaption><%= img.alt %></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty">No photos yet. Drop images into <code>public/images/gallery/</code>.</p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
