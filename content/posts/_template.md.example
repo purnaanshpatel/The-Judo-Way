@@ -1,0 +1,26 @@
+---
+title: My New Article
+date: 2026-12-22
+author: Your Name
+cover: /images/posts/my-photo.jpg
+excerpt: One or two sentences shown on the article card.
+tags: [techniques]
+draft: true
+---
+
+Write your article here in **Markdown**.
+
+## A heading
+
+Add an image saved in public/images/posts/:
+
+![Description of photo](/images/posts/my-photo.jpg)
+
+<!--
+HOW TO USE:
+1. Copy this file and rename it, e.g. content/posts/seoi-nage.md
+   The filename becomes the URL: /articles/seoi-nage
+   Use lowercase letters, numbers and dashes only.
+2. Remove "draft: true" when you want it to appear on the live site.
+   Drafts still show while you run `npm run dev`.
+-->

@@ -1,0 +1,20 @@
+{
+  "name": "the-judo-way",
+  "version": "1.0.0",
+  "description": "The Judo Way — a website about judo: articles, techniques and photos.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "NODE_ENV=production node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.4"
+  }
+}

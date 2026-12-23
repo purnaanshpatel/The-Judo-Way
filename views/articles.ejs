@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<section class="container section">
+  <h1><%= tag ? `Articles tagged “${tag}”` : 'Articles' %></h1>
+  <% if (tag) { %><p><a href="/articles">← Show all articles</a></p><% } %>
+  <% if (posts.length) { %>
+    <div class="grid">
+      <% posts.forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty">No articles found.</p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
